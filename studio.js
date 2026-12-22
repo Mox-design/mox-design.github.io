@@ -95,7 +95,7 @@
   function select(i, direction) {
     const to=loop(i)
     if(to===at){reveal(at);return}
-    const old=panels[at], panel=panels[to], card=cards[to]
+    const old=panels[at], panel=panels[to]
     const title=samples[to].dataset.label
     clearTimeout(cleanup)
     finish()
@@ -104,7 +104,7 @@
     const art=one('img',panel)
     if(!art.naturalWidth) {
       // A cached thumbnail keeps even non-adjacent jumps responsive on slow links.
-      const full=card.dataset.lead
+      const full=art.dataset.src||art.src
       art.src=one('img',samples[to]).src
       const high=new Image()
       high.onload=()=>{art.src=full}
@@ -125,9 +125,9 @@
     const heading=one('.caption h2')
     heading.textContent=title
     animate(heading)
-    focus.href=one('.open-project').href=card.href
+    focus.href=one('.open-project').href=panel.dataset.href
     focus.setAttribute('aria-label','打开'+title)
-    one('.counter').textContent=String(at+1).padStart(2,'0')+'　/　'+cards.length
+    one('.counter').textContent=String(at+1).padStart(2,'0')+'　/　'+panels.length
     reveal(at)
     warm(at+1);warm(at-1)
   }
@@ -172,9 +172,12 @@
   filters.forEach((btn,i)=>btn.onclick=()=>{
     filters.forEach(b=>b.setAttribute('aria-pressed',btn===b))
     cards.forEach(card=>card.hidden=i!==0 && card.dataset.cat!==btn.textContent)
+    one('#graphics').hidden=i!==0 && btn.textContent!=='视觉改款'
     one('.grid').classList.toggle('filtered',i!==0)
     one('#count').textContent=cards.filter(c=>!c.hidden).length
   })
+  // A direct link from the menu should also work after filtering the index.
+  one('#deck-menu a[href="#graphics"]').onclick=()=>filters[0].click()
   all('.scan').forEach(btn=>btn.onclick=()=>{
     preview.src=btn.dataset.src
     preview.alt=one('img',btn).alt
