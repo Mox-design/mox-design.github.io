@@ -1,0 +1,61 @@
+/* Editorial spreads and exhibition photography shared by both case templates. */
+.spread{--field:#19181c;background:#fbfaf7;color:#19181c}
+.spread-head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6vw;margin:0 0 3.8vw}
+.spread-head h2{font-size:clamp(32px,3.65vw,76px);letter-spacing:-.045em;line-height:1.2;margin:1.4vw 0 0;text-wrap:balance}
+.spread-head small{font-size:clamp(11px,.85vw,17px);letter-spacing:.12em}
+.spread-head p{margin:0;max-width:31em}
+.spread .plates{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:1.45vw}
+.spread figure{padding:0;text-align:left;background:transparent;color:inherit;margin:0;overflow:visible}
+.spread .inspect{position:relative;display:block;cursor:zoom-in;overflow:hidden;background:color-mix(in srgb,var(--paper) 40%,white)}
+.spread .inspect img{display:block;width:100%;height:34vw;max-height:860px;object-fit:contain;padding:2.4vw;transition:transform .5s ease;margin:0}
+.spread .inspect span{position:absolute;width:34px;height:34px;right:12px;bottom:12px;display:grid;place-items:center;background:#fffc;color:#16161a;border-radius:50%;font:22px/1 Arial}
+.spread figcaption{font:550 clamp(13px,1.12vw,20px)/1.5 "Helvetica Neue",Arial,"PingFang SC",sans-serif;margin:1.2vw 0 0;letter-spacing:0}
+.spread figcaption b{font-size:.85em;font-weight:500;opacity:.65;letter-spacing:.08em;margin-right:1.2em;font-variant-numeric:tabular-nums}
+.spread-field,.spread-wide,.spread-night,.spread-interface{background:var(--field);color:white}
+.spread-field .inspect img,.spread-mixed figure:last-child img{height:auto;aspect-ratio:9/16;object-fit:cover;padding:0;max-height:none}
+.spread-mixed .plates{grid-template-columns:1.55fr 1fr;align-items:end}.spread-mixed figure:first-child img{height:61.7vw;max-height:none}
+.spread-field .plates[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 9vw}
+.spread-field .plates[data-count="2"] img{height:auto}
+.spread-interface .inspect{background:#242327}
+.spread-interface .inspect img{height:40vw;padding:1.2vw}
+.spread-wide .inspect img{height:35vw;object-fit:cover;padding:0}
+.spread-night .inspect{background:#121212}
+.spread-night .inspect img{height:42vw;padding:0}
+.spread-still .inspect img{object-fit:cover;padding:0;height:31vw}
+.spread-art .plates{grid-template-columns:35fr 65fr}
+.spread-art .inspect{background:white}
+.spread-art .inspect img{height:29vw;padding:1.6vw}
+.spread-icons .inspect img{height:23vw}
+.spread+.spread{border-top:1px solid #8883}
+@media(hover:hover){.spread a:hover img{transform:scale(1.035)}}
+body dialog.loupe{position:fixed;padding:0;margin:auto;width:96vw;max-width:96vw;height:94vh;height:94svh;max-height:94svh;border:0;overflow:hidden;background:#f6f5f2;color:#19181c}
+dialog.loupe::backdrop{background:#08070ce0}
+body dialog.loupe[open]{display:grid;grid-template-rows:minmax(0,1fr) 58px}
+body dialog.loupe img{width:100%;height:100%;padding:20px;object-fit:contain;margin:0}
+.loupe button{display:grid;place-items:center;padding:0;font-size:25px;line-height:1;width:44px;height:44px;background:#fff;border-radius:50%}
+.loupe .dismiss{position:absolute;top:12px;right:12px}
+.loupe div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px}
+.loupe span{font-size:14px;text-align:center;font-weight:600}
+@media(max-width:760px){
+ .spread-head{display:block;margin-bottom:7vw}
+ .spread-head h2{margin:3vw 0 4vw;font-size:7.5vw}
+ .spread .plates{gap:6vw 3vw}
+ .spread .plates,.spread .plates[data-count="2"]{grid-template-columns:minmax(0,1fr);padding:0}
+ .spread .inspect img,.spread .plates[data-count="2"] img,.spread-mixed figure:first-child img{height:76vw;padding:5vw}
+ .spread figcaption{margin:10px 0 0}
+ .spread .inspect span{width:27px;height:27px;right:8px;bottom:8px;font-size:18px}
+ .spread-field .plates,.spread-field .plates[data-count="2"],.spread-icons .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spread-field .inspect img,.spread-field .plates[data-count="2"] img{height:auto;padding:0}
+ .spread-field figure:first-child:nth-last-child(3){grid-column:span 2}
+ .spread-field figure:first-child:nth-last-child(3) img,.spread-mixed figure:last-child .inspect img{padding:0;height:auto;max-height:112vw;object-fit:contain;background:#222}
+ .spread-field b{display:none}
+ .spread-mixed .plates[data-count="2"] figure:last-child img{height:auto;max-height:116vw;object-fit:contain;background:#222;padding:0}
+ .spread-wide .inspect img,.spread-night .inspect img{height:47vw;padding:0}
+ .spread-still .plates[data-count="2"] img{height:60vw;padding:0}
+ .spread-icons .plates[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spread-icons .plates[data-count="2"] img{height:42vw;padding:2vw}
+ .spread-interface .plates{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+ .spread-interface figure{flex:0 0 72%;scroll-snap-align:start}
+ .spread-interface .inspect img{height:96vw;padding:2vw}
+ .spread-art .plates[data-count="2"] img{height:58vw;padding:3vw}
+}
