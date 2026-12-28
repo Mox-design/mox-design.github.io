@@ -40,6 +40,30 @@
   const reader=one('.reader')
   if(reader){
     const views=all('.strip button')
+    if(reader.classList.contains('comparison')){
+      const plates=all('.plates .inspect',reader)
+      const note=one('[aria-live]',reader)
+      let at=0
+      function compare(i){
+        at=(i+views.length)%views.length
+        const current=views[at]
+        views.forEach(btn=>btn.setAttribute('aria-pressed',btn===current))
+        plates.forEach((link,n)=>{
+          const img=one('img',link)
+          const label=one('figcaption',link.closest('figure')).lastChild.textContent
+          link.href=img.src=n===0?current.dataset.src:current.dataset.trio
+          img.alt=label+' · '+current.textContent
+          link.setAttribute('aria-label','放大查看'+img.alt)
+          animate(img)
+        })
+        note.textContent=current.dataset.note
+        reader.classList.toggle('scenes',at===views.length-1)
+      }
+      views.forEach((btn,i)=>btn.onclick=()=>compare(i))
+      if(window.location.hash==='#plan')compare(1)
+      controls(reader,d=>compare(at+d),one('.viewport',reader))
+      return
+    }
     const photo=one('.expand img')
     let at=0
     function select(i) {
